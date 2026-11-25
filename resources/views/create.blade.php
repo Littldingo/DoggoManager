@@ -3,13 +3,16 @@
 <meta charset="utf-8">
 
 <head>
-    @vite(['resources/js/app.js', 'resources/css/app.css'])
+    @vite(['resources/js/app.js', 'resources/css/app.css', 'resources/css/create.css'])
 
 
     <title>Doggo-Manager</title>
 </head>
 
 <body>
+    <nav>
+        <ul>
+            <li><a href="/dogs/feedingPlan">Create Feeding Plan</a></li>
     <h1>Create Dog</h1>
     <div id="gesamt">
         <div id="block">

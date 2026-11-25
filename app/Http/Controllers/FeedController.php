@@ -6,24 +6,26 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Models\FeedingDay;
+use App\Models\FeedingPlan;
 
 class FeedController extends Controller
 {
-    public function loadFeeding()
+    public function loadFeeding($id)
     {
-
-        $feeding = new FeedingDay();
-        $fleisch = $feeding->Bestellung(1, 'flesh', 'flesh', 'flesh_q');
-        $vegetables = $feeding->summeMalVier(1, 'vegetables_q');
-        $fat = $feeding->summeMalVier(1, 'fat_q');
-        $offal = $feeding->Bestellung(1, 'offal', 'offal', 'offal_q');
-        $bones = $feeding->Bestellung(1, 'bones', 'bones', 'bones_q');
+        
+        $feeding = new FeedingDay();        
+        $fleisch = $feeding->Bestellung($id, 'flesh', 'flesh', 'flesh_q');
+        $vegetables = $feeding->summeMalVier($id, 'vegetables_q');
+        $fat = $feeding->summeMalVier($id, 'fat_q');
+        $offal = $feeding->Bestellung($id, 'offal', 'offal', 'offal_q');
+        $bones = $feeding->Bestellung($id, 'bones', 'bones', 'bones_q');
         $daten = DB::table("raw.feeding_day")
             ->join('raw.bones', 'raw.feeding_day.bones', '=', 'raw.bones.id')
             ->join('raw.flesh', 'raw.feeding_day.flesh', '=', 'raw.flesh.id')
             ->join('raw.offal', 'raw.feeding_day.offal', '=', 'raw.offal.id')
             ->join('raw.dogs', 'raw.feeding_day.dog_id', '=', 'raw.dogs.id')
             ->join('raw.days', 'raw.feeding_day.day', '=', 'raw.days.id')
+            ->where('raw.feeding_day.dog_id', $id)            
             ->orderBy('raw.days.id')
             ->select(
                 'raw.dogs.name as hund',
@@ -55,4 +57,6 @@ class FeedController extends Controller
             "bones" => $bones
         ]);
     }
+
+    
 }
