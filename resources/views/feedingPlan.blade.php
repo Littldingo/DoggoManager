@@ -15,14 +15,19 @@
 
 <body>
     
-
+<
 <form id="week" method="POST" action={{route('feeding.store')}}>
     @csrf
+    <select name="hundeOhneFutterplan" id="hundeOhneFutterplan">
+        @foreach ($datenFeed as $dog)
+        <option value="{{$dog->id}}">{{$dog->name}}</option>
+        @endforeach
+    </select>
 
     <table id="weekTable">
         <thead>
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <th>{{ $tag }}</th>
                 @endforeach
             </tr>
@@ -30,23 +35,24 @@
 
         <tbody>
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <td>
-                        <select name="tage[{{ $tag }}][flesh]">
-                            <option>Meat in g</option>
-                            <option value="pute">Pute</option>
-                            <option value="lamm">Lamm</option>
-                            <option value="rind">Rind</option>
+                        <select required name="tage[{{ $i + 1 }}][flesh]">
+                            <option value="" disabled selected  >Meat in g</option>
+                            @foreach ($flesh as $fleshes)
+                            <option value="{{$fleshes->id}}">{{$fleshes->name}}</option>
+                            @endforeach
+                           
                         </select>
                     </td>
                 @endforeach
             </tr>
 
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <td>
                         <input type="number"
-                               name="tage[{{ $tag }}][flesh_q]"
+                               name="tage[{{ $i + 1 }}][flesh_q]"
                                class="in-number"
                                required
                                placeholder="" />
@@ -55,23 +61,23 @@
             </tr>
 
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <td>
-                        <select name="tage[{{ $tag }}][bones]">
-                            <option>Bones in g</option>
-                            <option value="huehnerkarkasse">Hühnerkarkasse</option>
-                            <option value="lammknochenbrei">Lammknochenbrei</option>
-                            <option value="kalbsbrustbein">Kalbsbrustbein</option>
+                        <select required name="tage[{{ $i + 1 }}][bones]">
+                            <option value="" disabled selected >Bones in g</option>
+                            @foreach($bones as $bone)
+                            <option value="{{$bone->id}}">{{$bone->name}}</option>
+                            @endforeach
                         </select>
                     </td>
                 @endforeach
             </tr>
 
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <td>
                         <input type="number"
-                               name="tage[{{ $tag }}][bones_q]"
+                               name="tage[{{ $i + 1 }}][bones_q]"
                                class="in-number"
                                required
                                placeholder="" />
@@ -80,24 +86,23 @@
             </tr>
 
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <td>
-                        <select name="tage[{{ $tag }}][offal]">
-                            <option>Offal in g</option>
-                            <option value="herz">Herz</option>
-                            <option value="niere">Niere</option>
-                            <option value="milz">Milz</option>
-                            <option value="leber">Leber</option>
+                        <select required name="tage[{{ $i + 1 }}][offal]">
+                            <option value="" disabled selected >Offal in g</option>
+                            @foreach($offal as $offals)
+                            <option value="{{$offals->id}}">{{$offals->name}}</option>
+                            @endforeach
                         </select>
                     </td>
                 @endforeach
             </tr>
 
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <td>
                         <input type="number"
-                               name="tage[{{ $tag }}][offal_q]"
+                               name="tage[{{ $i + 1 }}][offal_q]"
                                class="in-number"
                                required
                                placeholder="" />
@@ -106,10 +111,10 @@
             </tr>
 
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <td>
                         <input type="number"
-                               name="tage[{{ $tag }}][fat]"
+                               name="tage[{{ $i + 1 }}][fat_q]"
                                class="in-number"
                                required
                                placeholder="Fat in g" />
@@ -118,10 +123,10 @@
             </tr>
 
             <tr>
-                @foreach (config('settings.tage') as $tag)
+                @foreach (config('settings.tage') as $i => $tag)
                     <td>
                         <input type="number"
-                               name="tage[{{ $tag }}][vegetables]"
+                               name="tage[{{ $i + 1 }}][vegetables_q]"
                                class="in-number"
                                required
                                placeholder="Vegetables in g" />

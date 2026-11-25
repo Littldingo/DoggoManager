@@ -43,6 +43,9 @@ class FeedController extends Controller
 
 
         $start = Carbon::Parse("2026-10-31");
+
+        
+
         $today = Carbon::today();
         $days = $start->diffInDays($today);
         $cycleDay = ($days % 28) + 1;
@@ -54,7 +57,8 @@ class FeedController extends Controller
             "fat" => $fat,
             "fleisch" => $fleisch,
             "offal" => $offal,
-            "bones" => $bones
+            "bones" => $bones,
+           
         ]);
     }
 
