@@ -1,0 +1,14 @@
+@import './base.css';
+
+body {
+  
+  
+  
+  background-color: rgb(253, 241, 225);
+}
+
+.card{
+  box-shadow: 8px 8px 8px gray;
+  border-radius: 2px solid black ;
+  background-color: tan;
+}
