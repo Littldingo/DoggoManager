@@ -1,104 +1,76 @@
-<script setup lang="ts">
-import {marked} from 'marked';
+<script setup>
+import { marked } from 'marked'
 import { computed, ref, onMounted } from 'vue'
-interface Dog {
-    id: number
-    name: string
-    age: number
-    size_cm: number
-    breed: string
-    description: string
-    tollwut_impfung: boolean
-    birth_date: string
+import { apiBaseUrl } from '@/api'
+
+const dogs = ref([])
+const pic = ref([])
+
+async function loadDogs() {
+  const response = await fetch(`${apiBaseUrl}/dogs`)
+  dogs.value = await response.json()
 }
 
+function getAvatar(dogId) {
+  const image = pic.value.find((item) => item.dog_id === dogId)
 
-const dogs = ref<Dog[]>([]);
-async function laden() {
-    const antwort = await fetch('http://doggo/api/dogs')
-    dogs.value = await antwort.json()
+  if (image) {
+    return 'http://doggo/storage/' + image.file_path
+  }
 }
 
-onMounted(laden)
-function alter(hunde: Dog[]) {
-    const aktuellesJahr: number = new Date().getFullYear();
-    const alterswerte: number[] = []
-    for (const dog of hunde) {
-        let born_unused = dog.birth_date
-        let born = born_unused.split('-')[0]
-        let age: number = aktuellesJahr - Number(born)
-        alterswerte.push(age);
-    }
-    return alterswerte
+async function loadFiles() {
+  const response = await fetch(`${apiBaseUrl}/pic`)
+  pic.value = await response.json()
 }
-
-const hundeAlter = computed(() => alter(dogs.value))
-
+onMounted(loadFiles)
+onMounted(loadDogs)
 </script>
 
 <template>
-    <header>
-        <h1>Doggo Manager</h1>
-    </header>
-    <div class="doggo-grid">
+  <h1>Dogs</h1>
 
-        <table class="card">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Alter</th>
-                    <th>Größe</th>
-                    <th>Rasse</th>
-                    <th>Impfstatus</th>
-                    <th>Beschreibung</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr v-for="(dog, index) in dogs" :key="dog.id">
-                    <td>{{ dog.name }}</td>
-                    <td>{{hundeAlter[index]}}</td>
-                    <td>{{ dog.size_cm }} cm</td>
-                    <td>{{ dog.breed }}</td>
-                    <td>{{ dog.tollwut_impfung ? 'Ja' : 'nein' }}</td>
-                    <td v-html="marked(dog.description)"></td>
-                </tr>
-
-            </tbody>
-        </table>
-
-    </div>
+  <v-container>
+    <v-card
+      class="mb-4"
+      v-for="dog in dogs"
+      :key="dog.id"
+    >
+      <v-card-item
+        :title="dog.name"
+        :subtitle="dog.breed"
+        :prepend-avatar="getAvatar(dog.id)"
+      >
+        <template v-slot:prepend>
+          <v-avatar
+            :image="getAvatar(dog.id)"
+            size="80"
+          ></v-avatar>
+        </template>
+        <div>Height: {{ dog.size_cm }} cm</div>
+        <div>Weight: {{ dog.weight_kg }} kg</div>
+        <div>Vaccinated: {{ dog.rabies_vaccinated ? 'Yes' : 'No' }}</div>
+      </v-card-item>
+      <v-expansion-panels>
+        <v-expansion-panel title="Description">
+          <v-expansion-panel-text>
+            <v-card-text v-html="marked(dog.description)"></v-card-text>
+          </v-expansion-panel-text>
+        </v-expansion-panel>
+      </v-expansion-panels>
+    </v-card>
+  </v-container>
 </template>
 <style lang="scss" scoped>
 .doggo-grid {
-    display: grid;
-    grid-template-columns: 200px 1fr 1fr;
-    grid-template-rows: 200px 200px 1fr;
-
-    table {
-        grid-column: 2;
-        width: 100%;
-        thead{
-
-            th{
-                text-align: left;
-            }
-        }
-        tbody{
-            td{
-                text-align: left;
-            }
-        }
-    }
-
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  padding: 5px;
 }
-
-header {
-    display: grid;
-    grid-template-columns: 1fr;
-
-    h1 {
-        text-align: center;
-        grid-column: 1;
-    }
+table {
+  thead th {
+    font-size: 18px;
+  }
 }
 </style>

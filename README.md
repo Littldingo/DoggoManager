@@ -48,4 +48,4 @@ Built for personal use. There is no user authentication, so the application is n
 
 ## Notes
 
-Ingredient names (e.g. *Hühnerkarkasse*, *Lammknochenbrei*) are kept in German on purpose, as they match the product names used by the supplier.
+Ingredient names are displayed in English. The supplier’s shop may list the products under their German names.

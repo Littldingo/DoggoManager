@@ -1,20 +1,193 @@
+/* Shared styles for all pages */
+
+:root {
+    --bg: rgb(233, 213, 201);
+    --card: rgb(255, 244, 236);
+    --field: rgba(255, 255, 255, 0.75);
+    --text: rgb(45, 32, 25);
+    --muted: rgb(125, 100, 88);
+    --line: rgb(228, 205, 190);
+    --accent: rgb(150, 90, 60);
+    --accent-dark: rgb(120, 68, 42);
+    --accent-soft: rgb(246, 226, 212);
+    --danger: rgb(170, 55, 45);
+    --radius: 10px;
+}
+
 * {
     font-family: Arial, Helvetica, sans-serif;
     box-sizing: border-box;
 }
-nav {
-    li {
-        list-style: none;
-    }
-}
 
 body {
-    background-color: rgb(233, 213, 201);
+    margin: 0;
+    color: var(--text);
+    background-color: var(--bg);
 }
 
-.card,
-#collectionTables {
-    box-shadow: 1px 1px 15px grey;
-    background-color: rgb(255, 244, 236);
-    border-radius: 10px;
+/* ---------------------------------------------------------------- Page */
+
+.page {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+}
+
+.page-header {
+    display: grid;
+    column-gap: 24px;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "back  action"
+        "title action"
+        "sub   action";
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.page-header .back-link {
+    grid-area: back;
+}
+
+.page-header h1 {
+    grid-area: title;
+    margin: 8px 0 4px;
+    font-size: 32px;
+}
+
+.page-header .subtitle {
+    grid-area: sub;
+}
+
+.page-header .header-action {
+    grid-area: action;
+}
+
+.subtitle {
+    margin: 0;
+    color: var(--muted);
+}
+
+.back-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- Cards */
+
+.card {
+    background-color: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(90, 55, 35, 0.15);
+}
+
+.card-title {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+/* ---------------------------------------------------------------- Fields */
+
+.field {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+}
+
+.field > span,
+.field legend {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--muted);
+}
+
+.input {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 15px;
+    color: var(--text);
+    background-color: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: transparent;
+}
+
+/* ---------------------------------------------------------------- Buttons */
+
+.button-primary,
+.button-secondary,
+.button-danger {
+    display: inline-block;
+    padding: 11px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    border-radius: var(--radius);
+    cursor: pointer;
+}
+
+.button-primary {
+    color: white;
+    background-color: var(--accent);
+    border: none;
+    box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.15);
+}
+
+.button-primary:hover {
+    background-color: var(--accent-dark);
+}
+
+.button-primary:disabled {
+    background-color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.button-secondary {
+    color: var(--accent);
+    background-color: transparent;
+    border: 2px solid var(--accent);
+}
+
+.button-secondary:hover {
+    background-color: var(--accent-soft);
+}
+
+.button-danger {
+    color: var(--danger);
+    background-color: transparent;
+    border: 2px solid var(--danger);
+}
+
+.button-danger:hover {
+    color: white;
+    background-color: var(--danger);
+}
+
+@media (max-width: 700px) {
+    .page-header {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "back"
+            "title"
+            "sub"
+            "action";
+        row-gap: 4px;
+    }
+
+    .page-header .header-action {
+        margin-top: 12px;
+    }
 }

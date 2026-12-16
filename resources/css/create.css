@@ -1,148 +1,314 @@
-body {
-    display: flex;
-    flex-direction: column;
-    background-color: rgb(233, 213, 201);
-}
-#gesamt {
-    display: flex;
-}
+/* Shared colors, cards, buttons, fields, and page headers come from app.css */
 
-form {
+/* ---------------------------------------------------------------- Page */
+
+.layout {
     display: grid;
-    row-gap: 10px;
-    padding: 20px;
+    gap: 24px;
+    grid-template-columns: 380px 1fr;
+    grid-template-areas: "form dogs";
+    align-items: start;
+}
 
-    grid-template-columns: 150px 150px;
-    grid-template-rows: repeat(auto, 50px);
+/* ---------------------------------------------------------------- Form */
+
+.dog-form {
+    grid-area: form;
+    padding: 24px;
+
+    /* Keep the form visible while scrolling the dog list */
+    position: sticky;
+    top: 24px;
+
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr 1fr;
     grid-template-areas:
-        "name name"
-        "birth_date birth_date"
-        "weight_kg weight_kg"
-        "size_cm size_cm"
-        "tollwut_impfung tollwut_impfung"
-        "breed breed"
-        "description description"
-        "zeichenanzahl zeichenanzahl"
-        "doggo doggo"
-        "save buttonDel";
-}
-#birth_date {
-    grid-area: birth_date;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-}
-#buttonDel {
-    grid-area: buttonDel;
-    justify-self: right;
-}
-#dog_file {
-    grid-area: doggo;
-
-    box-sizing: border-box;
+        "title  title"
+        "name   name"
+        "birth  weight"
+        "size   vacc"
+        "breed  breed"
+        "desc   desc"
+        "count  count"
+        "file   file"
+        "del    save";
 }
 
-#zeichenanzahl {
-    grid-area: zeichenanzahl;
-    height: 20px;
-    margin: 0px;
+.form-title { grid-area: title; margin-bottom: 0; }
+.f-name     { grid-area: name; }
+.f-birth    { grid-area: birth; }
+.f-weight   { grid-area: weight; }
+.f-size     { grid-area: size; }
+.f-vacc     { grid-area: vacc; }
+.f-breed    { grid-area: breed; }
+.f-desc     { grid-area: desc; }
+.f-file     { grid-area: file; }
+
+#character-count {
+    grid-area: count;
+    margin: -8px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: right;
 }
-#name {
-    grid-area: name;
+
+#character-count:empty {
+    display: none;
 }
-#weight_kg {
-    grid-area: weight_kg;
-}
-#size_cm {
-    grid-area: size_cm;
-}
-#geimpft {
-    grid-area: tollwut_impfung;
-}
-#breed {
-    grid-area: breed;
-}
-#description {
-    grid-area: description;
-    border-radius: 5px;
-}
+
 #save {
     grid-area: save;
 }
-#showDog {
-    margin-left: 20px;
-    a {
-        text-decoration: none;
-        color: black;
-    }
+
+#buttonDel {
+    grid-area: del;
 }
 
-#block {
-    padding-left: 20px;
-}
-
-form input,
-#dog_file,
-#safe,
-textarea,
-#birth_date {
-    border-radius: 5px;
-    border: solid black 1px;
-    padding: 5px;
-    font-size: 16px;
-    background: transparent;
-}
-
-::placeholder {
-    font-size: 16px;
-}
-textarea {
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-#beschreibung {
-    padding-right: 20px;
-    ul {
-        text-align: left;
-    }
-}
-
-#doggoTable {
-    overflow-wrap: break-word;
-
-    th {
-        padding: 20px 20px 10px 20px;
-    }
-    td {
-        text-align: center;
-        height: 170px;
-    }
-}
-h1 {
-    padding-left: 20px;
-}
 .deleteButton {
     display: none;
 }
 
-.button {
-    border: solid black 1px;
-    border-radius: 5px;
-    height: 30px;
-    width: 100px;
-    background-color: var(--background-color);
-    padding: var(--abstand);
+textarea.input {
+    resize: vertical;
 }
+
+/* Show "Add a dog" or "Edit dog" based on the form action */
+.title-edit {
+    display: none;
+}
+
+#dogform[action$="/dogs/update"] .title-new {
+    display: none;
+}
+
+#dogform[action$="/dogs/update"] .title-edit {
+    display: inline;
+}
+
+/* Side-by-side yes and no options */
+fieldset.field {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: var(--field);
+}
+
+.toggle label {
+    position: relative;
+}
+
+.toggle input {
+    position: absolute;
+    opacity: 0;
+}
+
+.toggle span {
+    display: block;
+    padding: 9px 0;
+    text-align: center;
+    cursor: pointer;
+}
+
+.toggle input:checked + span {
+    color: white;
+    background-color: var(--accent);
+    font-weight: bold;
+}
+
+.toggle input:focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+/* File picker */
+#dog_file {
+    padding: 6px;
+    font-size: 14px;
+}
+
+#dog_file::file-selector-button {
+    margin-right: 10px;
+    padding: 6px 12px;
+    color: var(--accent);
+    font-weight: bold;
+    background-color: var(--accent-soft);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ---------------------------------------------------------------- Dog list */
+
+.dogs {
+    grid-area: dogs;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.dog-card {
+    padding: 20px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+
+    display: grid;
+    column-gap: 16px;
+    row-gap: 14px;
+    grid-template-columns: 88px 1fr;
+    grid-template-areas:
+        "pic   head"
+        "facts facts"
+        "desc  desc"
+        "link  link";
+}
+
+.dog-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Selected dog */
+.dog-card:has(input.checked:checked) {
+    border-color: var(--accent);
+}
+
 .doggoPic {
+    grid-area: pic;
+    width: 88px;
+    height: 88px;
     object-fit: cover;
-    height: 150px;
-    width: 100px;
-    margin-left: 20px;
-    border-radius: 15px;
+    border-radius: 50%;
 }
-tr:has(input.checked:checked) .doggoPic {
-    outline: 3px solid yellowgreen;
-    outline-offset: 3px;
+
+.doggoPic.placeholder {
+    display: grid;
+    place-items: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--accent);
+    background-color: var(--accent-soft);
 }
-#dogform {
-    margin: 0px;
+
+.dog-head {
+    grid-area: head;
+    align-self: center;
+}
+
+.dog-head h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.breed {
+    margin: 2px 0 0;
+    color: var(--muted);
+}
+
+.facts {
+    grid-area: facts;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.facts dt {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.facts dd {
+    margin: 2px 0 0;
+    font-weight: bold;
+}
+
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    font-size: 12px;
+    border-radius: 999px;
+}
+
+.badge.yes {
+    color: rgb(40, 110, 60);
+    background-color: rgb(215, 238, 215);
+}
+
+.badge.no {
+    color: var(--danger);
+    background-color: rgb(248, 220, 214);
+}
+
+.description {
+    grid-area: desc;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+.description > :first-child { margin-top: 0; }
+.description > :last-child  { margin-bottom: 0; }
+
+.plan-link {
+    grid-area: link;
+    justify-self: end;
+    color: var(--accent);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.plan-link:hover {
+    text-decoration: underline;
+}
+
+.empty {
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+}
+
+.empty h3 {
+    margin: 0 0 8px;
+    color: var(--text);
+}
+
+/* ---------------------------------------------------------------- Narrow screens */
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "form"
+            "dogs";
+    }
+
+    .dog-form {
+        position: static;
+    }
+}
+
+@media (max-width: 420px) {
+    .facts {
+        grid-template-columns: repeat(2, auto);
+    }
+}
+#rabies-vaccination{
+    legend{
+        margin-bottom: 5px;
+    }
 }

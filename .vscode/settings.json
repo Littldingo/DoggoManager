@@ -1,3 +1,14 @@
 {
-  "editor.acceptSuggestionOnEnter": "on"
+  "eslint.enable": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "never"
+  },
+  "editor.formatOnSave": false,
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.acceptSuggestionOnCommitCharacter": false,
+  "editor.inlineSuggest.enabled": false,
+  "js/ts.updateImportsOnFileMove.enabled": "never",
+  "[vue]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
 }

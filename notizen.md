@@ -1,10 +1,10 @@
-##Daten##
+# Dog data
 
 Id -> id -> int
 Name -> name -> varchar
-Geburtstag -> birth_date -> Date
-gewicht -> weight-> decimal
-größe -> size -> int
-geimpft -> tollwut_impfung -> bool
-rasse -> breed -> varchar
-beschreibung -> description -> text
+Date of birth -> birth_date -> Date
+Weight -> weight_kg-> decimal
+Height -> size_cm -> int
+Vaccinated against rabies -> rabies_vaccinated -> bool
+Breed -> breed -> varchar
+Description -> description -> text

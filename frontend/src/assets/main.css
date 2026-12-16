@@ -1,14 +1,26 @@
 @import './base.css';
 
 body {
-  
-  
-  
-  background-color: rgb(253, 241, 225);
+  background-color: rgb(var(--v-theme-background));
+  color: rgb(var(--v-theme-on-background));
+}
+
+a {
+  color: rgb(var(--v-theme-primary));
 }
 
 .card{
-  box-shadow: 8px 8px 8px gray;
+  box-shadow: 8px 8px 8px rgba(var(--v-shadow-color), 0.26);
   border-radius: 2px solid black ;
-  background-color: tan;
+  background-color: rgb(var(--v-theme-surface));
+  color: rgb(var(--v-theme-on-surface));
+}
+
+.v-table.card thead {
+  background-color: rgb(var(--v-theme-surface-light));
+}
+
+.v-dialog.card input {
+  background-color: rgb(var(--v-theme-background));
+  color: rgb(var(--v-theme-on-background));
 }

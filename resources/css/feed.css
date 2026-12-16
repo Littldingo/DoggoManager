@@ -1,98 +1,145 @@
-* {
-    font-family: Arial, Helvetica, sans-serif;
-    box-sizing: border-box;
+/* Shared colors, cards, buttons, and page headers come from app.css */
+
+/* ---------------------------------------------------------------- Page */
+
+.feed-layout {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr 320px;
+    grid-template-areas: "plan order";
+    align-items: start;
+}
+
+.plan {
+    grid-area: plan;
+    padding: 24px;
+}
+
+.order {
+    grid-area: order;
+    padding: 24px;
+}
+
+/* ---------------------------------------------------------------- Weekly plan */
+
+.table-scroll {
+    overflow-x: auto;
 }
 
 #feeding_table {
-    
-    padding: 20px;
-    justify-self:center;
-    border-spacing: 0 10px;
-    
+    width: 100%;
+    border-collapse: collapse;
 }
-#feeding_table th {
-    width: 180px;
-    text-align: left;
-    padding-bottom: 10px;
-}
-#feeding_table th:nth-child(6), 
-#feeding_table td:nth-child(6) {
-    width: 35px;
-}
+
+#feeding_table th,
 #feeding_table td {
-    min-width: 100px;
+    padding: 12px 10px;
     text-align: left;
-    padding-bottom: 10px;
+    vertical-align: top;
 }
 
-.tables{
-    margin-top: 20px;
-    width: 300px;
-    vertical-align: middle;
-    
+#feeding_table thead th {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border-bottom: 2px solid var(--line);
 }
 
-#feeding_table thead th{
-padding-bottom: 2px;
-border-bottom: solid black 1px;
-
-}
-.tables tbody th{    
-    text-align: left;
-    min-width: 80px;    
-    vertical-align: middle;
+#feeding_table tbody tr + tr {
+    border-top: 1px solid var(--line);
 }
 
-.tables tbody td{
+#feeding_table tbody th {
+    white-space: nowrap;
+}
+
+#feeding_table .num {
     text-align: right;
+    white-space: nowrap;
+}
+
+.food {
+    display: block;
+    font-weight: bold;
+}
+
+.amount {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Current day of the week */
+#feeding_table tr.today {
+    background-color: var(--accent-soft);
+}
+
+.today-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: white;
+    background-color: var(--accent);
+    border-radius: 999px;
     vertical-align: middle;
 }
-#collectionTables{
-    display: flex;
-    flex-direction: column;
-    width: 340px;
-    padding: 20px;
-    box-sizing: border-box;    
+
+/* ---------------------------------------------------------------- Order list */
+
+.order .card-title {
+    margin-bottom: 2px;
 }
-#collectionTables a{
-    cursor:default;
+
+.order-hint {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.order h3 {
+    margin: 18px 0 6px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+}
+
+.order-list {
+    margin: 0;
+}
+
+.order-list div {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "name amount";
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+}
+
+.order-list dt {
+    grid-area: name;
+}
+
+.order-list dd {
+    grid-area: amount;
+    margin: 0;
+    font-weight: bold;
+}
+
+.order-button {
+    display: block;
+    margin-top: 24px;
+}
+
+/* ---------------------------------------------------------------- Narrow screens */
+
+@media (max-width: 900px) {
+    .feed-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "plan"
+            "order";
     }
-
-#gesamt_feed{
-    display: flex;
-    flex-direction: row-reverse;
-    width: fit-content;
-    align-items: stretch;   
-    padding-top: 50px;
-    margin: 0 auto;
-    gap: 20px;
-}
-nav a{
-    font-size: 18px;
-    box-shadow: 2px 2px 5px grey;
-    border-radius: 8px;
-    padding: 8px;
-    display: inline-flex;
-
-
-}
-nav{
-    padding: 20px;
-}
-#block1{
-    display: flex;
-    margin-left: 230px;
-    margin-top: 30px
-}
-button{
-    margin-top: 20px;
-    font-size: 16px;;
-    box-shadow: 2px 2px 5px grey;
-    border-radius: 8px;
-    border: solid black 1px;
-    padding: 7px 7px;
-    border: none;
-    background-color: #f3e6dc;
-    cursor: pointer;
-    
 }

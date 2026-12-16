@@ -1,47 +1,162 @@
+/* Shared colors, cards, buttons, and page headers come from app.css */
 
+/* ---------------------------------------------------------------- Form */
 
-*{
-    box-sizing: border-box;
+.plan {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "dog     dog"
+        "week    week"
+        ".       actions";
 }
 
+.dog-picker {
+    grid-area: dog;
+    padding: 20px 24px;
 
-
-#weekTable{
-    table-layout: fixed;   
-    border-collapse: separate;
-    border-spacing: 30px 10px;         
-
+    display: grid;
+    column-gap: 16px;
+    row-gap: 4px;
+    grid-template-columns: auto minmax(200px, 320px) 1fr;
+    grid-template-areas: "label select hint";
+    align-items: center;
 }
 
-#weekTable thead th{
+.dog-picker label {
+    grid-area: label;
+    font-weight: bold;
+}
+
+.dog-picker select {
+    grid-area: select;
+}
+
+.dog-picker .hint {
+    grid-area: hint;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.week {
+    grid-area: week;
+    padding: 8px;
+}
+
+.actions {
+    grid-area: actions;
+}
+
+/* ---------------------------------------------------------------- Table */
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+#weekTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#weekTable th,
+#weekTable td {
+    padding: 10px 8px;
+}
+
+#weekTable thead th {
     text-align: center;
-    padding-bottom: 10px;
-    width: 150px;  
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border-bottom: 2px solid var(--line);
 }
 
-#week input, #week select{
-    background-color: rgba(255, 255, 255, 0.7);
-    width: 160px;
-    box-sizing: border-box;
+#weekTable tbody tr + tr {
+    border-top: 1px solid var(--line);
+}
+
+#weekTable .row-label {
+    text-align: left;
+    white-space: nowrap;
+    padding-left: 16px;
+    padding-right: 16px;
+
+    /* Keep row labels visible during horizontal scrolling */
+    position: sticky;
+    left: 0;
+    background: var(--card);
+}
+
+.cell {
+    display: grid;
+    gap: 6px;
+}
+
+/* ---------------------------------------------------------------- Fields */
+
+#week select,
+#week input {
+    width: 100%;
+    min-width: 110px;
+    padding: 7px 8px;
     font-size: 15px;
-    text-align: center;
-    border-radius: 5px;
-    border: none;
-    padding: 3px;
+    color: var(--text);
+    background-color: var(--field);
+    border: 1px solid var(--line);
+    border-radius: 6px;
 }
 
-#dogform{
-    padding-top: 0px;
-}
-#dogform a{
-    text-decoration: none;
-    color: black;
-}
-#weekTable select{
-    border: none;
-}
-#weektable input::placeholder{
-    color: black;
-    opacity: 1;
+#week select:focus,
+#week input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+    border-color: transparent;
 }
 
+/* Show the quantity and unit in one field */
+.qty {
+    position: relative;
+    display: block;
+}
+
+.qty input {
+    padding-right: 26px !important;
+    text-align: right;
+}
+
+.qty span {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- Narrow screens */
+
+@media (max-width: 700px) {
+    .dog-picker {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "label"
+            "select"
+            "hint";
+    }
+
+    .plan {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "dog"
+            "week"
+            "actions";
+    }
+
+    .actions .button-primary {
+        width: 100%;
+    }
+}

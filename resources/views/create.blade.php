@@ -1,103 +1,162 @@
-<!DOCTYPE>
-<html lang="de">
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     @vite(['resources/js/app.js', 'resources/css/app.css', 'resources/css/create.css'])
-
 
     <title>Doggo-Manager</title>
 </head>
 
 <body>
-    <nav>
-        <ul>
-            <li><a href="/dogs/feedingPlan">Create Feeding Plan</a></li>
-    <h1>Create Dog</h1>
-    <div id="gesamt">
-        <div id="block">
-            <form id="dogform" class="card" method="POST" action="/dogs" enctype="multipart/form-data">
+    <main class="page">
+        <header class="page-header">
+            <h1>Your dogs</h1>
+            <p class="subtitle">Add a new dog, or click a dog to edit it.</p>
+            <a class="button-secondary header-action" href="/dogs/feedingPlan">Create feeding plan</a>
+        </header>
+
+        <div class="layout">
+            {{-- ------------------------------------------------ Form --}}
+            <form id="dogform" class="card dog-form" method="POST" action="/dogs" enctype="multipart/form-data">
                 @csrf
-                <input type="number" name="id" id="id" style="display: none ">
-                <input type="text" name="name" id="name" placeholder="Name">
-                <input type="date" name="birth_date" id="birth_date" placeholder="Date of Birth">
-                <input type="number" step="0.1" name="weight_kg" id="weight_kg" placeholder="Weight">
-                <input type="number" name="size_cm" id="size_cm" placeholder="Size">
-                <div id="geimpft">
-                    <p id="frage">Is the dog vaccinated against rabies?</p>
-                    <label>Yes
-                        <input type="radio" name="tollwut_impfung" value="1">
-                    </label>
-                    <label>No
-                        <input type="radio" name="tollwut_impfung" value="0">
-                    </label>
-                </div>
-                <input type="text" name= "breed" id="breed" placeholder="Breed">
-                <textarea maxlength="200" rows="5" id="description" cols="40" name="description"
-                    placeholder="Describe the dog"></textarea>
-                <p id='zeichenanzahl'></p>
-                <input type=file id="dog_file" name="dog_file">
-                <button id="save" class= "button" type="submit">Save</button>
-                <button id="buttonDel" class="deleteButton button" name=deleteButton type="button">Delete</button>
+                <input type="number" name="id" id="id" hidden>
+
+                {{-- CSS changes the heading when app.js switches the form action to /dogs/update. --}}
+                <h2 class="card-title form-title">
+                    <span class="title-new">Add a dog</span>
+                    <span class="title-edit">Edit dog</span>
+                </h2>
+
+                <label class="field f-name">
+                    <span>Name</span>
+                    <input class="input" type="text" name="name" id="name" placeholder="e.g. Bello" required>
+                </label>
+
+                <label class="field f-birth">
+                    <span>Date of birth</span>
+                    <input class="input" type="date" name="birth_date" id="birth_date" required>
+                </label>
+
+                <label class="field f-weight">
+                    <span>Weight (kg)</span>
+                    <input class="input" type="number" step="0.1" min="0" name="weight_kg" id="weight_kg" required>
+                </label>
+
+                <label class="field f-size">
+                    <span>Size (cm)</span>
+                    <input class="input" type="number" min="0" name="size_cm" id="size_cm" required>
+                </label>
+
+                <fieldset class="field f-vacc" id="rabies-vaccination">
+                    <legend>Rabies vaccination</legend>
+                    <div class="toggle">
+                        <label>
+                            <input type="radio" name="rabies_vaccinated" value="1" required>
+                            <span>Yes</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="rabies_vaccinated" value="0">
+                            <span>No</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <label class="field f-breed">
+                    <span>Breed</span>
+                    <input class="input" type="text" name="breed" id="breed" placeholder="e.g. Labrador" required>
+                </label>
+
+                <label class="field f-desc">
+                    <span>Description</span>
+                    <textarea class="input" maxlength="200" rows="4" id="description" name="description"
+                        placeholder="What makes this dog special?" required></textarea>
+                </label>
+                <p id="character-count"></p>
+
+                <label class="field f-file">
+                    <span>Photo or document</span>
+                    <input class="input" type="file" id="dog_file" name="dog_file">
+                </label>
+
+                <button id="save" class="button-primary" type="submit">Save</button>
+                <button id="buttonDel" class="deleteButton button-danger" name="deleteButton" type="button">Delete</button>
             </form>
-        </div>
-        <div class= "card" id="showDog">
-            <table id="doggoTable">
-                <thead>
-                    <th></th>
-                    <th>Name</th>
-                    <th>Birthday</th>
-                    <th>Weight</th>
-                    <th>Size</th>
-                    <th>Vaccated</th>
-                    <th>Breed</th>
-                    <th>Description</th>
-                </thead>
-                <tbody>
 
-                    @foreach ($daten as $dog)
-                        <tr>
-                                <td>
-                            <label>
-                                    <input style="display: none" id="dog-{{ $dog->id }}" name="selector" class="checked" type="radio" value={{ $dog->id }}
-                                        data-id = "{{ $dog->id }}" 
-                                        data-name="{{ $dog->name }}"
-                                        data-birth_date="{{ $dog->birth_date }}" 
-                                        data-weight_kg="{{ $dog->weight_kg }}"
-                                        data-size_cm="{{ $dog->size_cm }}"
-                                        data-tollwut_impfung="{{ $dog->tollwut_impfung }}"
-                                        data-breed="{{ $dog->breed }}" 
-                                        data-description="{{ $dog->description }}">
-                                
-                             @foreach($daten_files as $dogFiles)                                        
-                                @if($dogFiles->dog_id == $dog->id)                            
-                                <img class="doggoPic" width="100px" height="auto" src="{{ asset('storage/' . $dogFiles->file_path) }}" alt="{{$dog->name}}">
-                                @endif
-                            @endforeach
-                            </label>
-                            </td>
-                            <td class="letters"><a href="feed/{{$dog->id}}">{{ $dog->name }}</a></td>
-                            <td class="number">{{ $dog->birth_date }}</td>
-                            <td class="number">{{ $dog->weight_kg }}</td>
-                            <td class="number">{{ $dog->size_cm }}</td>
-                            <td class="letters">
-                                @if ($dog->tollwut_impfung)
-                                    Yes
-                                @else
-                                    No
-                                @endif
-                            </td>
-                            <td class="letters">{{ $dog->breed }}</td>
-                            <td id="beschreibung">{!! Str::markdown($dog->description, [
-                                'html_input' => 'strip',
-                                'allow_unsafe_links' => false,
-                            ]) !!}</td>
-                        </tr>
-                    @endforeach
+            {{-- ------------------------------------------------ Dog list --}}
+            <section class="dogs" id="showDog">
+                @forelse ($dogs as $dog)
+                    @php
+                        $pic = $dogFiles->first(
+                            fn ($file) => $file->dog_id == $dog->id && str_starts_with($file->file_type, 'image/')
+                        );
+                    @endphp
 
-                </tbody>
-            </table>
+                    <label class="card dog-card">
+                        <input hidden id="dog-{{ $dog->id }}" name="selector" class="checked" type="radio"
+                            value="{{ $dog->id }}"
+                            data-id="{{ $dog->id }}"
+                            data-name="{{ $dog->name }}"
+                            data-birth_date="{{ $dog->birth_date }}"
+                            data-weight_kg="{{ $dog->weight_kg }}"
+                            data-size_cm="{{ $dog->size_cm }}"
+                            data-rabies-vaccinated="{{ $dog->rabies_vaccinated === null ? '' : (int) $dog->rabies_vaccinated }}"
+                            data-breed="{{ $dog->breed }}"
+                            data-description="{{ $dog->description }}">
+
+                        @if ($pic)
+                            <img class="doggoPic" src="{{ asset('storage/' . $pic->file_path) }}" alt="{{ $dog->name }}">
+                        @else
+                            <div class="doggoPic placeholder" aria-hidden="true">{{ mb_substr($dog->name, 0, 1) }}</div>
+                        @endif
+
+                        <div class="dog-head">
+                            <h3>{{ $dog->name }}</h3>
+                            <p class="breed">{{ $dog->breed }}</p>
+                        </div>
+
+                        <dl class="facts">
+                            <div>
+                                <dt>Born</dt>
+                                <dd>{{ \Carbon\Carbon::parse($dog->birth_date)->format('j M Y') }}</dd>
+                            </div>
+                            <div>
+                                <dt>Weight</dt>
+                                <dd>{{ $dog->weight_kg }} kg</dd>
+                            </div>
+                            <div>
+                                <dt>Size</dt>
+                                <dd>{{ $dog->size_cm }} cm</dd>
+                            </div>
+                            <div>
+                                <dt>Rabies</dt>
+                                <dd>
+                                    @if ($dog->rabies_vaccinated)
+                                        <span class="badge yes">Vaccinated</span>
+                                    @else
+                                        <span class="badge no">Not vaccinated</span>
+                                    @endif
+                                </dd>
+                            </div>
+                        </dl>
+
+                        <div class="description">{!! Str::markdown($dog->description, [
+                            'html_input' => 'strip',
+                            'allow_unsafe_links' => false,
+                        ]) !!}</div>
+
+                        <a class="plan-link" href="/feed/{{ $dog->id }}">Feeding plan &rarr;</a>
+                    </label>
+                @empty
+                    <div class="card empty">
+                        <h3>No dogs yet</h3>
+                        <p>Add your first dog with the form.</p>
+                    </div>
+                @endforelse
+            </section>
         </div>
+    </main>
 </body>
 
 </html>

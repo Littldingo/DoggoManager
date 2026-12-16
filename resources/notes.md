@@ -1,33 +1,33 @@
-### Fleisch ###
+### Meat ###
 
-- sorte -> Rind, Pute, Schaf
-- menge
-- hund
-- tag
-- gesamt
+- type -> Beef, turkey, sheep
+- quantity
+- dog
+- day
+- total
 
-### Innereien ###
+### Offal ###
 
-- sorte -> Niere, Herz, Leber, Milz
-- menge
-- hund
-- tag -> Mo-So
-- gesamt
+- type -> Kidney, heart, liver, spleen
+- quantity
+- dog
+- day -> Monday–Sunday
+- total
 
-### Knochen ###
+### Bones ###
 
-- sorte -> Lammknochenbrei, Kalbsbrustbein, Hühnerkarkasse
-- menge
-- hund
-- tag
-- gesamt
+- type -> Ground lamb bones, veal breastbone, chicken carcass
+- quantity
+- dog
+- day
+- total
 
-### Gemüse ###
+### Vegetables ###
 
-- sorte -> rot, gelb, obst, süßkartoffel, saisonal, kartoffeln
-- menge
-- hund
-- gesamt
+- type -> red, yellow, fruit, sweet potato, seasonal, potatoes
+- quantity
+- dog
+- total
 
-### Fett ###
-- menge 
+### Fat ###
+- quantity

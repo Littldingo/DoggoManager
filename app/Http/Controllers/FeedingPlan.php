@@ -2,71 +2,70 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\FeedingDay;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class FeedingPlan extends Controller
 {
-
     public function load(Request $request)
     {
         $flesh = DB::table('raw.flesh')->get();
+        $feeding_day = DB::table('raw.feeding_day')->get();
         $bones = DB::table('raw.bones')->get();
         $offal = DB::table('raw.offal')->get();
-        $datenFeed = DB::table("raw.dogs")
+        $eligibleDogs = DB::table('raw.dogs')
             ->leftJoin('raw.feeding_day', 'raw.feeding_day.dog_id', '=', 'raw.dogs.id')
             ->whereNull('raw.feeding_day.dog_id')
             ->select('raw.dogs.name', 'raw.dogs.id')
             ->get();
 
-        return view('feedingPlan', [
+        return [
 
-            "datenFeed" => $datenFeed,
-            "flesh" => $flesh,
-            "bones" => $bones,
-            "offal" => $offal
+            'eligibleDogs' => $eligibleDogs,
+            'flesh' => $flesh,
+            'bones' => $bones,
+            'offal' => $offal,
+            'feeding_day' => $feeding_day
+            
 
-        ]);
+        ];
     }
 
     public function store(Request $request)
     {
 
-
-
-        $daten = $request->validate([
-            'hundeOhneFutterplan' => 'required|exists:pgsql.raw.dogs,id',
-            'tage' => 'required|array|size:7',
-            'tage.*.flesh' => 'required|exists:pgsql.raw.flesh,id',
-            'tage.*.flesh_q' => 'required|integer|min:0',
-            'tage.*.bones' => 'required|exists:pgsql.raw.bones,id',
-            'tage.*.bones_q' => 'required|integer|min:0',
-            'tage.*.offal' => 'required|exists:pgsql.raw.offal,id',
-            'tage.*.offal_q' => 'required|integer|min:0',
-            'tage.*.fat_q' => 'required|integer|min:0',
-            'tage.*.vegetables_q' => 'required|integer|min:0',
+        $data = $request->validate([
+            'dog_id' => 'required|exists:pgsql.raw.dogs,id',
+            'days' => 'required|array|size:7',
+            'days.*.flesh' => 'required|exists:pgsql.raw.flesh,id',
+            'days.*.flesh_q' => 'required|integer|min:0',
+            'days.*.bones' => 'required|exists:pgsql.raw.bones,id',
+            'days.*.bones_q' => 'required|integer|min:0',
+            'days.*.offal' => 'required|exists:pgsql.raw.offal,id',
+            'days.*.offal_q' => 'required|integer|min:0',
+            'days.*.fat_q' => 'required|integer|min:0',
+            'days.*.vegetables_q' => 'required|integer|min:0',
         ]);
 
-        $dogId = $daten['hundeOhneFutterplan'];
+        $dogId = $data['dog_id'];
 
-        DB::transaction(function () use ($daten, $dogId) {
-            foreach ($daten['tage'] as $tag => $werte) {
+        DB::transaction(function () use ($data, $dogId) {
+            foreach ($data['days'] as $day => $amounts) {
                 DB::table('raw.feeding_day')->insert([
                     'dog_id' => $dogId,
-                    'day' => $tag,
-                    'flesh' => $werte['flesh'],
-                    'flesh_q' => $werte['flesh_q'],
-                    'bones' => $werte['bones'],
-                    'bones_q' => $werte['bones_q'],
-                    'offal' => $werte['offal'],
-                    'offal_q' => $werte['offal_q'],
-                    'fat_q' => $werte['fat_q'],
-                    'vegetables_q' => $werte['vegetables_q'],
+                    'day' => $day,
+                    'flesh' => $amounts['flesh'],
+                    'flesh_q' => $amounts['flesh_q'],
+                    'bones' => $amounts['bones'],
+                    'bones_q' => $amounts['bones_q'],
+                    'offal' => $amounts['offal'],
+                    'offal_q' => $amounts['offal_q'],
+                    'fat_q' => $amounts['fat_q'],
+                    'vegetables_q' => $amounts['vegetables_q'],
                 ]);
             }
         });
 
-        return redirect('/feed/' . $dogId);
+        return redirect('/feed/'.$dogId);
     }
 }

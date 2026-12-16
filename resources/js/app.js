@@ -1,23 +1,27 @@
-let anzahlZeichen = 0;
+let characterCount = 0;
 // const area = document.getElementById("description");
 // area.addEventListener("input", () => {
-//     anzahlZeichen = area.value.length;
+//     characterCount = area.value.length;
 
-//     document.getElementById("zeichenanzahl").textContent =
-//         anzahlZeichen + "/" + 200;
+//     document.getElementById("character-count").textContent =
+//         characterCount + "/" + 200;
 // });
 
-let checked;
-checked = document.querySelectorAll(".checked");
-checked.forEach((dog) => {
+const form = document.getElementById("dogform");
+const deleteButton = document.getElementById("buttonDel");
+
+// Keep the selected dog available to the delete button handler.
+let selectedDog = null;
+
+document.querySelectorAll(".checked").forEach((dog) => {
     dog.addEventListener("change", () => {
-        let selectedDog = {
+        selectedDog = {
             id: dog.dataset.id,
             name: dog.dataset.name,
             date: dog.dataset.birth_date,
             weight: dog.dataset.weight_kg,
             size: dog.dataset.size_cm,
-            vaccated: dog.dataset.tollwut_impfung,
+            rabiesVaccinated: dog.dataset.rabiesVaccinated,
             breed: dog.dataset.breed,
             description: dog.dataset.description,
         };
@@ -27,30 +31,30 @@ checked.forEach((dog) => {
         document.getElementById("weight_kg").value = selectedDog.weight;
         document.getElementById("size_cm").value = selectedDog.size;
         document.querySelector(
-            'input[name="tollwut_impfung"][value="0"]',
-        ).checked = selectedDog.vaccated === "0";
+            'input[name="rabies_vaccinated"][value="0"]',
+        ).checked = selectedDog.rabiesVaccinated === "0";
         document.querySelector(
-            'input[name="tollwut_impfung"][value="1"]',
-        ).checked = selectedDog.vaccated === "1";
+            'input[name="rabies_vaccinated"][value="1"]',
+        ).checked = selectedDog.rabiesVaccinated === "1";
         document.getElementById("breed").value = selectedDog.breed;
         document.getElementById("description").value = selectedDog.description;
 
-        if (selectedDog != " ") {
-            const deleteButton = document.getElementById("buttonDel");
-            document.getElementById("dogform").action = "/dogs/update";
-            deleteButton.classList.remove("deleteButton");
-        } else {
-            document.getElementById("dogform").action = "/dogs";
+        form.action = "/dogs/update";
+        deleteButton.classList.remove("deleteButton");
+    });
+});
+
+// The feeding plan page also loads this script and has no delete button.
+if (deleteButton) {
+    deleteButton.addEventListener("click", () => {
+        if (!selectedDog) {
+            return;
         }
 
-        const deleting = document.getElementById("buttonDel");
-        deleting.addEventListener("click", () => {
-            let sicher= confirm("Do yout really want to delete " + selectedDog.name);
-            if(sicher){
-            document.getElementById("dogform").action = "/dogs/delete";
-            document.getElementById("dogform").requestSubmit();
+        const confirmed = confirm("Do you really want to delete " + selectedDog.name + "?");
+        if (confirmed) {
+            form.action = "/dogs/delete";
+            form.requestSubmit();
         }
     });
-})});
-console.log(cycleDay);
-console.log(daten);
+}
